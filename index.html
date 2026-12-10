@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORLD WONDERS — Luxury Travel & Extraordinary Destinations</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-compass"></i>
+                <span>WORLD <strong>WONDERS</strong></span>
+            </a>
+
+            <nav class="navbar" id="navbar">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#destinations" class="nav-link">Destinations</a></li>
+                    <li><a href="#featured" class="nav-link">Countries</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="headerSearchBtn" aria-label="Search Destinations">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <span class="hero-subtitle animate-fade-up">CURATED LUXURY EXPEDITIONS</span>
+            <h1 class="hero-title animate-fade-up delay-1">DISCOVER THE BEAUTY OF THE WORLD</h1>
+            <p class="hero-tagline animate-fade-up delay-2">Explore extraordinary places. Create unforgettable memories.</p>
+            <div class="hero-buttons animate-fade-up delay-3">
+                <a href="#destinations" class="btn btn-gold">
+                    <span>Explore Destinations</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#about" class="btn btn-glass">
+                    <span>Discover More</span>
+                </a>
+            </div>
+        </div>
+        <a href="#featured" class="scroll-indicator" aria-label="Scroll Down">
+            <span class="mouse">
+                <span class="wheel"></span>
+            </span>
+        </a>
+    </section>
+
+    <!-- FEATURED TOP 10 CAROUSEL -->
+    <section class="featured-section section-padding" id="featured">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">ICONIC LANDMARKS</span>
+                <h2 class="section-title">Top 10 World Wonders</h2>
+                <p class="section-desc">Handpicked architectural marvels and breathtaking natural sanctuaries across the globe.</p>
+            </div>
+
+            <div class="carousel-wrapper reveal" id="carouselWrapper">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Slides injected dynamically via JS -->
+                </div>
+
+                <button class="carousel-btn prev-btn" id="carouselPrev" aria-label="Previous Slide">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn next-btn" id="carouselNext" aria-label="Next Slide">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEARCH, FILTER & 20 DESTINATIONS -->
+    <section class="destinations-section section-padding" id="destinations">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">CURATED COLLECTION</span>
+                <h2 class="section-title">20 Extraordinary Destinations</h2>
+                <p class="section-desc">Filter by country, search by name, or sort by traveler rating to plan your next grand voyage.</p>
+            </div>
+
+            <!-- Search & Filter Bar -->
+            <div class="filter-bar glass-card reveal" id="searchFilterBar">
+                <div class="filter-group search-group">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search destination (e.g., Samarkand, Maldives, Kyoto)...">
+                    <button class="clear-search" id="clearSearchBtn" title="Clear Search">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="filter-group">
+                    <i class="fa-solid fa-earth-americas"></i>
+                    <select id="countryFilter" aria-label="Filter by Country">
+                        <option value="all">All Countries</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <i class="fa-solid fa-star"></i>
+                    <select id="ratingSort" aria-label="Sort by Rating">
+                        <option value="default">Sort: Featured</option>
+                        <option value="high-to-low">Rating: Highest First</option>
+                        <option value="low-to-high">Rating: Lowest First</option>
+                        <option value="az">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="results-meta reveal">
+                <span id="resultsCount">Showing 20 destinations</span>
+            </div>
+
+            <!-- Destinations Grid -->
+            <div class="destinations-grid" id="destinationsGrid">
+                <!-- 20 Destination Cards injected dynamically via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state glass-card hidden" id="emptyState">
+                <div class="empty-icon">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <h3>No Destinations Found</h3>
+                <p>We couldn't find any wonders matching your current search or filter criteria.</p>
+                <button class="btn btn-gold" id="resetFiltersBtn">Reset All Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MASONRY GALLERY -->
+    <section class="gallery-section section-padding" id="gallery">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">VISUAL CHRONICLES</span>
+                <h2 class="section-title">Captured Moments of Wonder</h2>
+                <p class="section-desc">Click any photograph to immerse yourself in high-resolution visual storytelling.</p>
+            </div>
+
+            <div class="masonry-gallery" id="masonryGallery">
+                <!-- 12 Gallery items injected dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT & STATISTICS SECTION -->
+    <section class="about-section section-padding" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images reveal">
+                    <div class="img-main">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85" alt="Luxury Ocean Horizon" loading="lazy">
+                    </div>
+                    <div class="img-accent glass-card">
+                        <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=600&q=85" alt="Registan Samarkand Architecture" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="about-content reveal">
+                    <span class="section-tag">OUR PHILOSOPHY</span>
+                    <h2 class="section-title">Crafting Journeys Beyond the Ordinary</h2>
+                    <p class="about-lead">
+                        Travel is more than crossing borders—it is an awakening of perspective, a dialogue with history, and an intimate encounter with the Earth's finest masterpieces.
+                    </p>
+                    <p class="about-text">
+                        At <strong>WORLD WONDERS</strong>, we curate transformative travel experiences across six continents. From the turquoise atolls of the Indian Ocean and the ancient silk-road domes of Samarkand to the snow-crowned peaks of the Swiss Alps, every destination is selected for its timeless beauty, cultural depth, and unmatched serenity.
+                    </p>
+
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <i class="fa-solid fa-crown"></i>
+                            <div>
+                                <h4>Bespoke Luxury</h4>
+                                <p>Tailored private itineraries and VIP access.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-globe"></i>
+                            <div>
+                                <h4>Global Mastery</h4>
+                                <p>Local experts in over 100 countries.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANIMATED STATISTICS -->
+            <div class="stats-grid glass-card reveal" id="statsSection">
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fa-solid fa-flag"></i></div>
+                    <div class="stat-number" data-target="100" data-suffix="+">0</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <div class="stat-number" data-target="500" data-suffix="+">0</div>
+                    <div class="stat-label">Destinations</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-number" data-target="1" data-suffix="M+">0</div>
+                    <div class="stat-label">Travelers</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
+                    <div class="stat-number" data-target="4.9" data-decimals="1" data-suffix="/5">0</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SECTION -->
+    <section class="newsletter-section section-padding">
+        <div class="container">
+            <div class="newsletter-box glass-card reveal">
+                <div class="newsletter-content">
+                    <span class="section-tag">EXCLUSIVE DISPATCH</span>
+                    <h2>Get Travel Inspiration</h2>
+                    <p>Subscribe to receive private travel guides, seasonal luxury offers, and hidden destination stories directly in your inbox.</p>
+                </div>
+
+                <form class="newsletter-form" id="newsletterForm" novalidate>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="newsletterEmail" placeholder="Enter your email address..." required>
+                        <button type="submit" class="btn btn-gold">Subscribe</button>
+                    </div>
+                    <p class="form-feedback" id="newsletterFeedback"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>WORLD <strong>WONDERS</strong></span>
+                    </a>
+                    <p>Elevating global exploration into an art form. Discover iconic wonders, timeless cultures, and unforgettable horizons.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#destinations">All Destinations</a></li>
+                        <li><a href="#featured">Top 10 Wonders</a></li>
+                        <li><a href="#gallery">Visual Gallery</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Popular Regions</h4>
+                    <ul>
+                        <li><a href="#destinations">Europe & Mediterranean</a></li>
+                        <li><a href="#destinations">Asia & Silk Road</a></li>
+                        <li><a href="#destinations">Indian Ocean Islands</a></li>
+                        <li><a href="#destinations">Americas & Wonders</a></li>
+                        <li><a href="#destinations">Middle East & Africa</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contact Information</h4>
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>742 Fifth Avenue, Suite 1800, New York, NY 10019</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+1 (800) 555-0199</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>concierge@worldwonders.travel</span>
+                        </li>
+                        <li>
+                            <i class="fa-regular fa-clock"></i>
+                            <span>24/7 Global Travel Concierge</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 WORLD WONDERS Luxury Travel. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DESTINATION DETAILS MODAL -->
+    <div class="modal-overlay" id="destinationModal" aria-hidden="true">
+        <div class="modal-card glass-card">
+            <button class="modal-close" id="closeModalBtn" aria-label="Close Modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX FOR GALLERY -->
+    <div class="lightbox-overlay" id="lightboxOverlay" aria-hidden="true">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous Image">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="">
+            <div class="lightbox-caption">
+                <h4 id="lightboxTitle"></h4>
+                <span id="lightboxCounter"></span>
+            </div>
+        </div>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next Image">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to Top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
